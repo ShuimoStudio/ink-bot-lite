@@ -1,0 +1,6 @@
+.DS_Store
+*.app
+ dist/
+node_modules/
+worldview.prompt.txt
+worldview.tiers.json

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ink Bot Lite</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Montserrat:wght@600;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bot" class="bot">
+
+  <div class="body">
+    <svg class="drips" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H400V10C392 10 388 14 388 22 388 30 382 34 377 30 372 26 374 16 366 12 356 8 348 12 346 18 344 24 338 24 336 18 334 10 322 8 300 10H210C204 10 200 14 200 22 200 34 192 38 186 34 180 30 184 18 176 12 168 8 150 10 140 10H70C60 10 56 14 56 20 56 28 50 30 46 26 42 22 44 14 36 11 28 8 12 10 0 10Z"/>
+    </svg>
+
+    <div class="face-panel" id="face-panel" title="Ink Bot Lite">
+      <svg id="face" viewBox="0 0 320 120" aria-hidden="true"></svg>
+    </div>
+
+    <nav class="tabbar" id="tabbar" aria-label="Ink Bot pages">
+      <svg class="tab-bg" id="tab-bg" aria-hidden="true"><path id="tab-path"/></svg>
+      <div class="tab-bubble" id="tab-bubble" aria-hidden="true"><svg viewBox="0 0 24 24" id="bubble-icon"></svg></div>
+      <button class="tab" data-tab="chat" title="Chat" aria-label="Chat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="12" rx="2.5"/><path d="M19 8h2v13l-3-3h-8v-3"/></svg></button>
+      <button class="tab" data-tab="music" title="Music" aria-label="Music"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/></svg></button>
+      <button class="tab" data-tab="game" title="Game" aria-label="Game"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.5"/><path d="M12 10v6"/><path d="M4 19.5c0-2 1.5-3.5 3.5-3.5h9c2 0 3.5 1.5 3.5 3.5V21H4z"/></svg></button>
+      <button class="tab" data-tab="option" title="Option" aria-label="Option"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </nav>
+
+    <div class="screen">
+      <div class="nightlamp" aria-hidden="true"><i class="nl-light" id="nl-light"></i><i class="nl-tube"></i></div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="pages" id="pages">
+        <section class="page" id="page-chat" aria-label="Chat">
+  <div id="banner" class="banner" role="status" hidden>
+    <span id="banner-text"></span>
+    <button id="banner-action" class="link-btn"></button>
+  </div>
+
+  <main id="messages" aria-live="polite">
+    <div id="empty" class="empty">
+      <svg class="scene" id="scene" viewBox="0 0 160 90" aria-hidden="true"></svg>
+      <p class="empty-title" id="qm-line">Ask anything quick.</p>
+      <p class="qm-tag" id="qm-tag"></p>
+    </div>
+  </main>
+
+  <div id="reading-bar" class="reading-bar" hidden>
+    <span class="pulse" aria-hidden="true"></span>
+    <span id="reading-label">Reading…</span>
+    <button id="reading-stop" class="link-btn">Stop</button>
+  </div>
+
+  <footer id="composer">
+    <div id="preview-bar" hidden>
+      <div class="thumb"><img id="preview-img" alt="Image to send"><button id="remove-img" aria-label="Remove image">×</button></div>
+    </div>
+    <div class="eb" id="eb">
+      <div class="row">
+        <input type="file" id="image-file" accept="image/*" hidden>
+        <button id="attach-btn" class="tool" title="Add image" aria-label="Add image">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <label for="chat-input" class="sr-only">Message</label>
+        <textarea id="chat-input" rows="1" placeholder="Type a message…"></textarea>
+        <button id="send-btn" class="send" title="Send (Return)" aria-label="Send">
+          <svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="meta" class="meta">≈ 0 tokens</div>
+  </footer>
+        </section>
+
+        <section class="page gone" id="page-music" aria-label="Music">
+          <iframe id="busic-frame" title="Busic Player" allow="autoplay"></iframe>
+        </section>
+
+        <section class="page gone" id="page-game" aria-label="Game">
+          <div class="games" id="games"><h2>Game</h2><div class="game-grid" id="game-grid"></div><p class="game-note" id="game-note"></p></div>
+        </section>
+
+        <section class="page gone" id="page-option" aria-label="Option">
+          <div id="settings" class="options">
+            <h2 id="settings-title">Option</h2>
+
+            <section>
+              <h3>Quick tools</h3>
+              <div class="tool-grid">
+                <button id="theme-btn" class="tool-btn" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg><span id="theme-label">Dark mode</span></button>
+                <button id="pin-btn" class="tool-btn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 5 4 4v2H6v-2l4-4z"/><line x1="12" y1="14" x2="12" y2="21"/></svg><span id="pin-label">Pin Ink Bot</span></button>
+                <button id="import-btn" class="tool-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Import chat (.md)</span></button>
+                <button id="export-btn" class="tool-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Export chat (.md)</span></button>
+                <button id="music-add" class="tool-btn"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Add music</span></button>
+                <button id="music-dl" class="tool-btn"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download songs (.m4a)</span></button>
+              </div>
+            </section>
+
+      <section>
+        <h3>Reading aloud</h3>
+        <label class="field">
+          <span>Voice engine</span>
+          <select id="engine">
+            <option value="system">macOS voice — free, offline, word highlight</option>
+            <option value="heygen">HeyGen Voice Turbo (free, OpenRouter key)</option>
+            <option value="gemini">Gemini 2.5 Flash TTS (free tier, Gemini key)</option>
+          </select>
+        </label>
+
+        <div data-engine="system">
+          <label class="field"><span>English voice</span><select id="voice-en"></select></label>
+          <label class="field"><span>Chinese voice</span><select id="voice-zh"></select></label>
+          <p class="hint">To use a Siri voice: System Settings › Accessibility › Spoken Content › System voice, choose the Siri voice you like, then leave “Mac system voice” selected here. For Chinese, download a better voice under Manage Voices (for example Tingting “Premium”).</p>
+        </div>
+
+        <div data-engine="heygen">
+          <label class="field"><span>Voice</span>
+            <select id="voice-heygen">
+              <option value="gareth">Gareth</option><option value="nadine">Nadine</option>
+              <option value="tabitha">Tabitha</option><option value="bram">Bram</option>
+              <option value="noelle">Noelle</option><option value="meredith">Meredith</option>
+              <option value="sabrina">Sabrina</option><option value="lucian">Lucian</option>
+              <option value="weston">Weston</option><option value="vincent">Vincent</option>
+            </select>
+          </label>
+          <label class="field"><span>OpenRouter API key</span>
+            <input id="key-openrouter" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-…">
+          </label>
+          <p class="hint">Stored only on this Mac, in a file only your account can read. OpenRouter lists this free voice as going away on 30 Nov 2026.</p>
+        </div>
+
+        <div data-engine="gemini">
+          <label class="field"><span>Voice</span>
+            <select id="voice-gemini">
+              <option>Kore</option><option>Puck</option><option>Charon</option><option>Aoede</option>
+              <option>Fenrir</option><option>Leda</option><option>Orus</option><option>Zephyr</option>
+              <option>Callirrhoe</option><option>Despina</option><option>Achird</option><option>Sulafat</option>
+            </select>
+          </label>
+          <label class="field"><span>Gemini API key</span>
+            <input id="key-gemini" type="password" autocomplete="off" spellcheck="false" placeholder="From aistudio.google.com">
+          </label>
+          <p class="hint">Stored only on this Mac, in a file only your account can read. Uses gemini-2.5-flash-preview-tts.</p>
+        </div>
+
+        <label class="field">
+          <span>Speed <output id="rate-out">1.0×</output></span>
+          <input id="rate" type="range" min="0.6" max="1.6" step="0.1" value="1">
+        </label>
+        <label class="check"><input id="auto-read" type="checkbox"> Read replies aloud automatically</label>
+        <label class="check"><input id="highlight" type="checkbox" checked> Highlight the words being read</label>
+        <button id="test-voice" class="btn">Test voice</button>
+      </section>
+
+      <section>
+        <h3>Ink Bot</h3>
+        <label class="field">
+          <span>Relay temperature <output id="temp-out">100%</output></span>
+          <input id="temperature" type="range" min="10" max="100" step="10" value="100">
+        </label>
+        <p class="hint">100% passes on Google’s full answer. Lower settings pass on less, in a calmer, more factual voice. Ink Bot asks Google for this directly, so it costs no extra time.</p>
+        <label class="check"><input id="force-pro" type="checkbox" checked> Ask Google for Gemini 2.5 Pro</label>
+        <p class="hint">Ink Bot adds this request silently to every question. You never see it in the chat.</p>
+        <label class="field">
+          <span>AI Prompt <output id="ai-prompt-count">0 / 500</output></span>
+          <textarea id="ai-prompt" maxlength="500" rows="5" placeholder="How Ink Bot should talk to you, e.g. Answer in plain words, conclusion first, at most three points, no small talk."></textarea>
+        </label>
+        <p class="hint">Ink Bot asks Google to pick out and phrase every answer in this style. Up to 500 characters, sent quietly with each question.</p>
+      </section>
+
+      <section>
+        <h3>Text</h3>
+        <label class="field">
+          <span>Size <output id="size-out">16 px</output></span>
+          <input id="font-size" type="range" min="13" max="24" step="1" value="16">
+        </label>
+        <label class="field">
+          <span>Font</span>
+          <select id="font-family">
+            <option value="system">System (SF Pro)</option>
+            <option value="atkinson">Atkinson Hyperlegible</option>
+            <option value="lexend">Lexend</option>
+          </select>
+        </label>
+      </section>
+
+
+            <p class="brandline">INK BOT LITE · v1.0.0 · www.shuimo.com</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="base">
+      <div class="label"><b>INK BOT LITE</b><span class="cyrabit">v1.0</span></div>
+      <div class="grille" aria-hidden="true"></div>
+      <button class="power" id="power-btn" title="Night light on / off (dark mode)" aria-label="Night light" aria-pressed="true"><span class="led-dot" id="status-dot"></span></button>
+    </div>
+  </div>
+</div>
+
+  <script src="qm.js"></script>
+  <script src="face.js"></script>
+  <script src="games.js"></script>
+  <script src="games-play.js"></script>
+  <script src="worldview.js"></script>
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
