@@ -5,6 +5,8 @@
 <p align="center">A little ink-and-paper robot that lives on the side of your Mac screen.<br>
 It chats, plays music on a retro tape deck, has a dozen games, and pulls a face for every mood.</p>
 
+<p align="center"><a href="https://www.shuimo.studio">www.shuimo.studio</a></p>
+
 ## The story
 
 I made Ink Bot Lite for a very simple reason.
