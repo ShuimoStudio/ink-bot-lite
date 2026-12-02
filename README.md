@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/InkBot-logo-1.png" width="160" alt="Ink Bot Lite logo"></p>
+<p align="center"><img src="docs/logo.png" width="200" alt="Ink Bot Lite logo"></p>
 
 <h1 align="center">Ink Bot Lite</h1>
 
